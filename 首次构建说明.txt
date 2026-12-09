@@ -1,0 +1,28 @@
+﻿ApkViewer 源码包｜首次构建
+源码版本  b9476cf
+
+本包面向在 Windows 上自行构建 ApkViewer 的同事。解压整个目录后，先补齐一个依赖，再运行构建脚本。
+
+1. 补齐 WebP 解码器
+
+下载 Google 官方的 libwebp 1.6.0 Windows x64 压缩包。
+https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0-windows-x64.zip
+
+在下载包中找到 libwebp-1.6.0-windows-x64/bin/dwebp.exe，将这个文件复制到下列位置（相对于 build.ps1 所在目录）。
+    third_party/libwebp/dwebp.exe
+
+可在项目根目录用 PowerShell 核对该 EXE 的 SHA-256。
+    (Get-FileHash .\third_party\libwebp\dwebp.exe -Algorithm SHA256).Hash
+预期值
+    17C1488BF84B7834E9AA908BB40AFD0BE2E55D57567D210E96336C56BB6AE993
+
+2. 构建并启动
+
+使用装有 .NET Framework 4.8 的 Windows。在 build.ps1 所在目录打开 PowerShell，运行以下命令。
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+
+构建成功后，双击 bin\ApkViewer.exe 即可启动。构建脚本会把 dwebp.exe 和相应的许可文件嵌入 ApkViewer.exe。
+
+3. 配置 Android 工具
+
+查看 APK 信息、校验签名及安装到设备所需的 Android SDK 和 Java 配置见同目录 README.md 的「技术栈与运行环境」。SDK 和 Java 已配置的电脑可以直接打开 APK 使用。
