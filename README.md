@@ -1,6 +1,6 @@
 # ApkViewer
 
-在 Windows 上双击 APK，即可在小窗口里查看应用信息和签名证书，也可以通过 ADB 将它安装到指定的手机或模拟器。可执行文件位于项目的 `bin\ApkViewer.exe`。
+在 Windows 上双击 APK，即可在小窗口里查看应用信息和签名证书，也可以通过 ADB 将它安装到指定的手机或模拟器。[查看各版本的改动并下载 ApkViewer.exe](release/README.md)。
 
 ## 打开并查看 APK
 
@@ -59,5 +59,9 @@
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-默认产物为 `bin\ApkViewer.exe`，与源码放在同一个项目目录下。窗口布局、图标和应用清单嵌入 EXE，运行时使用本机的 Android 工具和 Java。
+默认产物为 `release/<版本号>/ApkViewer.exe`。窗口布局、图标和应用清单嵌入 EXE，运行时使用本机的 Android 工具和 Java。
+
+发布新版时，在 [app.manifest](app.manifest) 中更新 `assemblyIdentity` 的四段版本号，然后运行构建脚本。例如，`1.2.3.0` 会生成 `release/1.2.3/ApkViewer.exe`。Windows 文件属性中的文件版本为 `1.2.3.0`，产品版本为 `1.2.3`。当第四段大于零时，产品版本和目录名也保留第四段。
+
+在[版本更新记录](release/README.md)顶部添加同一版本的改动和下载链接，将更新记录、新版本目录和对应源码一并提交到 Git。
 

@@ -16,7 +16,6 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("ApkViewer")]
 [assembly: AssemblyProduct("ApkViewer")]
 [assembly: AssemblyDescription("查看 Android 安装包信息并通过 ADB 安装")]
-[assembly: AssemblyVersion("1.0.0.0")]
 
 namespace ApkViewer
 {
