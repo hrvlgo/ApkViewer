@@ -1,5 +1,12 @@
 # ApkViewer 版本更新记录
 
+## 1.0.1
+
+- 「查看完整 Manifest」移到左侧应用信息面板底部，位于签名证书下方。
+- Windows 程序图标、窗口图标和默认占位图统一为陶土色 Android 机器人。打开含图标的 APK 时，仍显示该应用自己的图标。
+
+[下载 ApkViewer 1.0.1](1.0.1/ApkViewer.exe?raw=1)
+
 ## 1.0.0
 
 首个随源码一起分发的 Windows 版本，适用于 Windows 10 或 11，需要 .NET Framework 4.8。[下载 ApkViewer 1.0.0](1.0.0/ApkViewer.exe?raw=1)

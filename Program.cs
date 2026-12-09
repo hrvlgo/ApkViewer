@@ -11,6 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("ApkViewer")]
@@ -27,9 +28,15 @@ namespace ApkViewer
             try
             {
                 var app = new Application();
-                using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("MainWindow.xaml"))
+                var assembly = Assembly.GetExecutingAssembly();
+                using (var stream = assembly.GetManifestResourceStream("MainWindow.xaml"))
                 {
                     var window = (Window)XamlReader.Load(stream);
+                    using (var icon = assembly.GetManifestResourceStream("ApkViewer.ico"))
+                    {
+                        var decoder = new IconBitmapDecoder(icon, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                        window.Icon = decoder.Frames.OrderByDescending(frame => frame.PixelWidth).First();
+                    }
                     new Viewer(window, args.Length == 0 ? null : args[0]);
                     app.Run(window);
                 }

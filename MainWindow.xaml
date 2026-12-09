@@ -110,19 +110,14 @@
             <Grid x:Name="InfoPane" Margin="20,26,19,22">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <Grid MinHeight="112" Margin="0,0,0,17">
+                <Grid MinHeight="90" Margin="0,0,0,17">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
                     <Border x:Name="IconPlaceholder" Width="80" Height="84" VerticalAlignment="Center" CornerRadius="12" Background="#F0DDC8">
-                        <Viewbox Margin="9">
-                            <Canvas Width="64" Height="64">
-                                <Path Fill="#FAE8D3" Stroke="#99411F" StrokeThickness="2" StrokeLineJoin="Round"
-                                      Data="M4,42 L27,6 Q28,4 30,5 L59,19 Q61,20 60,23 L57,33 34,60 Q33,62 30,60 L5,48 Q2,47 4,42 Z"/>
-                                <Path Stroke="#99411F" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                      Data="M4,43 L32,56 59,20 M32,56 L32,60 M15,24 L45,38 M43,12 L19,50 M34,32 Q35,18 40,22 Q45,27 34,32 Q48,24 47,30 Q46,34 34,32 M34,32 L41,35 M34,32 L33,40"/>
-                            </Canvas>
-                        </Viewbox>
+                        <Image Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"
+                               Margin="9" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                               AutomationProperties.Name="ApkViewer 图标"/>
                     </Border>
                     <Image x:Name="AppIcon" Width="80" Height="80" VerticalAlignment="Center" Stretch="Uniform"
                            Visibility="Collapsed" AutomationProperties.Name="APK 应用图标" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -131,8 +126,6 @@
                                    FontFamily="Cambria, Noto Serif SC, SimSun, Microsoft YaHei UI" TextTrimming="CharacterEllipsis"/>
                         <TextBlock x:Name="FileName" Text="也可以将文件拖到此处" Foreground="{StaticResource Muted}"
                                    Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
-                        <Button x:Name="ManifestButton" Content="查看 Manifest" HorizontalAlignment="Left" IsEnabled="False"
-                                Margin="0,8,0,0" Padding="8,2" MinHeight="24" FontSize="12" ToolTip="查看完整 AndroidManifest.xml"/>
                     </StackPanel>
                 </Grid>
                 <Grid Grid.Row="1">
@@ -168,6 +161,9 @@
                     <TextBox x:Name="HashValue" Grid.Row="2" Grid.Column="1" Style="{StaticResource Value}"
                              FontSize="12" TextWrapping="Wrap" MinHeight="34" Margin="0,2" Text="—"/>
                 </Grid>
+                <Button x:Name="ManifestButton" Grid.Row="4" Content="查看完整 Manifest" IsEnabled="False"
+                        HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,12,0,0"
+                        ToolTip="查看完整 AndroidManifest.xml"/>
             </Grid>
             <Border x:Name="InstallPane" Grid.Column="1" Background="#FFFCF8" BorderBrush="{StaticResource Rule}" BorderThickness="1,0,0,0" Padding="20,15,20,20">
                 <Grid>

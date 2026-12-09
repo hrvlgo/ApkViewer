@@ -2,13 +2,15 @@
 
 在 Windows 上双击 APK，即可在小窗口里查看应用信息和签名证书，也可以通过 ADB 将它安装到指定的手机或模拟器。[查看各版本的改动并下载 ApkViewer.exe](release/README.md)。
 
+![ApkViewer 1.0.1 显示微信 APK 的版本和签名证书，右侧安装日志显示安装成功](docs/images/apkviewer-1.0.1.png)
+
 ## 打开并查看 APK
 
 首次使用时，右键任意 APK，选择「打开方式」→「选择其他应用」，浏览并选中 `ApkViewer.exe`，再选择「始终」。以后双击 APK 就会打开查看器。也可以直接运行程序，点击「打开 APK…」或将文件拖入窗口。
 
 - **应用信息**包括应用名、包名、版本名（`versionName`）、版本号（`versionCode`），以及最低和目标 Android API 级别。
-- 应用名左侧显示 APK 声明的图标，支持位图、常见矢量图标，以及由前景和背景合成的自适应图标。缺少图标或无法解码时显示包裹占位图。
-- **查看 Manifest** 会打开 APK 中打包的完整 `AndroidManifest.xml`。窗口支持滚动浏览，按 Ctrl+A、Ctrl+C 可以复制全部 XML。
+- 应用名左侧显示 APK 声明的图标，支持位图、常见矢量图标，以及由前景和背景合成的自适应图标。缺少图标或无法解码时显示陶土色 Android 机器人。
+- 点击左侧签名证书下方的 **查看完整 Manifest** 可打开 APK 中打包的 `AndroidManifest.xml`。窗口支持滚动浏览，按 Ctrl+A、Ctrl+C 可以复制全部 XML。
 - **签名证书**显示校验结果、签名方案（如 v2、v3）、证书持有者和 SHA-256 指纹。点击「详情」可查看 `apksigner` 的完整输出，包括其他签名者、SHA-1 指纹或校验失败的原因。
 
 ## 安装到设备
@@ -64,4 +66,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 发布新版时，在 [app.manifest](app.manifest) 中更新 `assemblyIdentity` 的四段版本号，然后运行构建脚本。例如，`1.2.3.0` 会生成 `release/1.2.3/ApkViewer.exe`。Windows 文件属性中的文件版本为 `1.2.3.0`，产品版本为 `1.2.3`。当第四段大于零时，产品版本和目录名也保留第四段。
 
 在[版本更新记录](release/README.md)顶部添加同一版本的改动和下载链接，将更新记录、新版本目录和对应源码一并提交到 Git。
+
+Android 机器人图标改编自 Google 创作并分享的作品，依照 [Creative Commons 署名 3.0 许可协议](https://creativecommons.org/licenses/by/3.0/) 使用。
 
